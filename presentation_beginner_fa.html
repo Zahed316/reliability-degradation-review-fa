@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>ارائه عمومی: چطور عمر واقعی یک محصول را قبل از خراب‌شدن پیش‌بینی کنیم؟</title>
+<style>
+  @page { size: 338.67mm 190.5mm; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    font-family: 'Vazirmatn', sans-serif;
+    direction: rtl;
+    background: #fffbeb;
+    color: #1c1917;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .slide {
+    width: 338.67mm;
+    height: 190.5mm;
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+    background: #fffdf7;
+    display: flex;
+    flex-direction: column;
+    padding: 14mm 18mm 12mm 18mm;
+  }
+  .slide:last-child { page-break-after: auto; }
+
+  .slide.warm-cover {
+    background: linear-gradient(135deg, #134e4a 0%, #0f766e 50%, #ea580c 100%);
+    color: #ffffff;
+  }
+  .slide.warm-cover .footer { border-top-color: rgba(255,255,255,0.22); color: #fef3c7; }
+
+  .hdr {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6mm;
+  }
+  .hdr-title { font-size: 23pt; font-weight: 800; color: #134e4a; }
+  .step-pill {
+    font-size: 10pt;
+    font-weight: 700;
+    color: #c2410c;
+    background: #ffedd5;
+    border: 1.5px solid #fdba74;
+    padding: 3px 14px;
+    border-radius: 999px;
+  }
+  .lead { font-size: 12pt; color: #57534e; margin-top: 2px; }
+
+  .content { flex: 1; display: flex; flex-direction: column; gap: 5mm; min-height: 0; justify-content: center; }
+  .row { display: flex; gap: 6mm; align-items: stretch; }
+  .col { flex: 1; display: flex; flex-direction: column; gap: 4mm; min-width: 0; }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6mm; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4.5mm; }
+
+  .bubble {
+    background: #ffffff;
+    border: 1.5px solid #e7e5e4;
+    border-radius: 14px;
+    padding: 5.5mm 6mm;
+    box-shadow: 0 3px 10px rgba(28,25,23,0.04);
+  }
+  .bubble.teal { background: #f0fdfa; border-color: #99f6e4; }
+  .bubble.orange { background: #fff7ed; border-color: #fed7aa; }
+  .bubble.sky { background: #f0f9ff; border-color: #bae6fd; }
+  .bubble.purple { background: #faf5ff; border-color: #e9d5ff; }
+  .bubble.dark { background: #134e4a; border-color: #134e4a; color: #fff; }
+  .bubble h3 { font-size: 14pt; font-weight: 800; color: #0f766e; margin-bottom: 2.5mm; }
+  .bubble.orange h3 { color: #c2410c; }
+  .bubble.sky h3 { color: #0369a1; }
+  .bubble.purple h3 { color: #7e22ce; }
+  .bubble.dark h3 { color: #fde68a; }
+  .bubble p, .bubble li { font-size: 11.5pt; line-height: 1.75; color: #44403c; }
+  .bubble.dark p { color: #f0fdfa; }
+  .bubble ul { padding-right: 18px; }
+  .bubble li { margin-bottom: 2mm; }
+
+  .icon-big { font-size: 28pt; margin-bottom: 2mm; line-height: 1.2; }
+  .big-quote {
+    font-size: 17pt;
+    font-weight: 700;
+    color: #134e4a;
+    background: #fef3c7;
+    border-right: 6px solid #ea580c;
+    border-radius: 10px;
+    padding: 5mm 7mm;
+    line-height: 1.65;
+  }
+
+  .footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1.5px solid #e7e5e4;
+    padding-top: 3mm;
+    margin-top: 4mm;
+    font-size: 9.5pt;
+    color: #78716c;
+  }
+</style>
+</head>
+<body>
+
+<!-- SLIDE 1: COVER -->
+<section class="slide warm-cover">
+  <div style="display:flex;justify-content:space-between;align-items:center;">
+    <span style="background:rgba(255,255,255,0.2);padding:5px 15px;border-radius:999px;font-size:10.5pt;font-weight:700;">ارائه عمومی و بدون پیش‌زمینه • بدون فرمول ریاضی</span>
+    <span style="font-size:10pt;color:#ffedd5;">برگرفته از مقاله مروری IEEE Access (۲۰۲۰)</span>
+  </div>
+  <div style="margin:auto 0;">
+    <h1 style="font-size:36pt;font-weight:800;line-height:1.4;max-width:88%;">چطور عمر واقعی یک محصول را قبل از خراب‌شدن پیش‌بینی کنیم؟</h1>
+    <p style="font-size:15pt;color:#fef3c7;margin-top:6mm;max-width:78%;line-height:1.7;">سفری ساده و تصویری به دنیای «آزمون‌های شتاب‌یافته» و روش‌هایی که مهندسان برای مطمئن‌شدن از دوام باتری‌ها، لامپ‌ها، خودروها و ابزارهای روزمره ما به کار می‌برند.</p>
+  </div>
+  <div class="footer">
+    <span>نویسندگان مقاله اصلی: Song Li و همکاران (دانشگاه جیلین)</span>
+    <span>اسلاید ۱ از ۱۳</span>
+  </div>
+</section>
+
+<!-- SLIDE 2: EVERYDAY PUZZLE -->
+<section class="slide">
+  <div class="hdr">
+    <div><div class="hdr-title">معمای اصلی: چقدر می‌توانیم صبر کنیم؟</div><div class="lead">یک سؤال ساده که پشت طراحی هر محصول باکیفیتی وجود دارد</div></div>
+    <span class="step-pill">داستان با یک مثال</span>
+  </div>
+  <div class="content">
+    <div class="big-quote">اگر شرکتی بخواهد مطمئن شود باتری یک خودروی برقی یا یک لامپ LED ده سال کار می‌کند، آیا باید ده سال صبر کند تا نتیجه را ببیند؟</div>
+    <div class="grid-3">
+      <div class="bubble orange">
+        <div class="icon-big">⏳</div>
+        <h3>صبر کردن غیرممکن است</h3>
+        <p>فناوری سریع تغییر می‌کند؛ اگر ۱۰ سال منتظر بمانیم تا محصول خراب شود، وقتی نتیجه آماده شود دیگر محصول منسوخ شده است.</p>
+      </div>
+      <div class="bubble teal">
+        <div class="icon-big">💰</div>
+        <h3>آزمایش عادی گران است</h3>
+        <p>محصولات امروزی خیلی بادوام شده‌اند؛ ممکن است سال‌ها بگذرد و حتی یک عدد از آن‌ها هم در آزمایشگاه خراب نشود.</p>
+      </div>
+      <div class="bubble sky">
+        <div class="icon-big">🎯</div>
+        <h3>انتظار مشتری بالاست</h3>
+        <p>همه ما محصولی می‌خواهیم که ایمن، بادوام، کم‌هزینه و قابل اعتماد باشد. مهندسان باید قبل از فروش از عمر آن مطمئن شوند.</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>فهم ساده مهندسی قابلیت اطمینان</span><span>اسلاید ۲ از ۱۳</span></div>
+</section>
+
+<!-- SLIDE 3: FAST-FORWARD TIME -->
+<section class="slide">
+  <div class="hdr">
+    <div><div class="hdr-title">راه‌حل هوشمندانه: «سریع‌کردن زمان»!</div><div class="lead">تفاوت صبرکردن تا سوختن کامل با ردیابی افت تدریجی کیفیت</div></div>
+    <span class="step-pill">ایده مرکزی مقاله</span>
+  </div>
+  <div class="content">
+    <div class="grid-2">
+      <div class="bubble orange">
+        <h3>روش قدیمی: منتظر ماندن تا مرگ کامل (ALT)</h3>
+        <p>محصول را زیر فشار شدید می‌گذارند و فقط منتظر می‌مانند تا کاملاً بسوزد یا بشکند.</p>
+        <ul style="margin-top:3mm;">
+          <li>مشکل: فقط <strong>«زمان خراب‌شدن»</strong> را ثبت می‌کند.</li>
+          <li>اگر محصول خیلی جان‌سخت باشد، در طول آزمایش هیچ خرابی‌ای رخ نمی‌دهد و دستمان خالی می‌ماند!</li>
+        </ul>
+      </div>
+      <div class="bubble teal">
+        <h3>روش مدرن: ثبت پیری تدریجی (ADT)</h3>
+        <p>به‌جای صبر تا سوختن کامل، زیر فشار بالاتر <strong>افت تدریجی عملکرد</strong> را مرتب اندازه می‌گیرند.</p>
+        <ul style="margin-top:3mm;">
+          <li><strong>مثال باتری گوشی:</strong> به‌جای انتظار تا خاموش‌شدن همیشگی، افت ظرفیت شارژ آن را در دمای بالا اندازه می‌گیرند.</li>
+          <li>با همین نشانه‌ها می‌توان خیلی سریع‌تر عمر واقعی را حدس زد.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="bubble dark" style="text-align:center;">
+      <p style="font-size:13pt;"><strong>قانون طلایی:</strong> فشار آزمایش باید زمان را «تند» کند، اما نباید محصول را به‌شکلی خراب کند که در زندگی عادی هرگز اتفاق نمی‌افتد!</p>
+    </div>
+  </div>
+  <div class="footer"><span>فهم ساده مهندسی قابلیت اطمینان</span><span>اسلاید ۳ از ۱۳</span></div>
+</section>
+
+<!-- SLIDE 4: 4 WAYS TO APPLY STRESS -->
+<section class="slide">
+  <div class="hdr">
+    <div><div class="hdr-title">چطور به محصول فشار بیاوریم؟</div><div class="lead">چهار روش اصلی برای آزمایش دوام در آزمایشگاه</div></div>
+    <span class="step-pill">روش‌های آزمون</span>
+  </div>
+  <div class="content">
+    <div class="grid-4">
+      <div class="bubble sky" style="text-align:center;">
+        <svg viewBox="0 0 180 90" width="100%" style="margin-bottom:3mm;">
+          <line x1="15" y1="75" x2="165" y2="75" stroke="#334155" stroke-width="2"/>
+          <line x1="15" y1="75" x2="15" y2="10" stroke="#334155" stroke-width="2"/>
+          <line x1="15" y1="58" x2="160" y2="58" stroke="#0284c7" stroke-width="3.5"/>
+          <line x1="15" y1="36" x2="160" y2="36" stroke="#0284c7" stroke-width="3.5"/>
+          <line x1="15" y1="18" x2="160" y2="18" stroke="#0284c7" stroke-width="3.5"/>
+        </svg>
+        <h3>فشار ثابت</h3>
+        <p style="font-size:10.3pt;">دما یا ولتاژ را در چند سطح ثابت نگه می‌دارند. <strong>ساده‌ترین</strong> و پرکاربردترین روش، ولی گاهی زمان‌بر است.</p>
+      </div>
+      <div class="bubble teal" style="text-align:center;">
+        <svg viewBox="0 0 180 90" width="100%" style="margin-bottom:3mm;">
+          <line x1="15" y1="75" x2="165" y2="75" stroke="#334155" stroke-width="2"/>
+          <line x1="15" y1="75" x2="15" y2="10" stroke="#334155" stroke-width="2"/>
+          <polyline points="15,62 60,62 60,40 110,40 110,18 160,18" fill="none" stroke="#0d9488" stroke-width="3.8"/>
+        </svg>
+        <h3>فشار پله‌ای</h3>
+        <p style="font-size:10.3pt;">فشار را پله‌پله زیاد (یا کم) می‌کنند. <strong>سریع‌تر</strong> و کم‌خرج‌تر است، اما تحلیل نتیجه‌اش کمی سخت‌تر است.</p>
+      </div>
+      <div class="bubble orange" style="text-align:center;">
+        <svg viewBox="0 0 180 90" width="100%" style="margin-bottom:3mm;">
+          <line x1="15" y1="75" x2="165" y2="75" stroke="#334155" stroke-width="2"/>
+          <line x1="15" y1="75" x2="15" y2="10" stroke="#334155" stroke-width="2"/>
+          <line x1="15" y1="68" x2="160" y2="16" stroke="#ea580c" stroke-width="3.8"/>
+        </svg>
+        <h3>فشار تدریجی</h3>
+        <p style="font-size:10.3pt;">فشار مثل یک رمپ به‌طور پیوسته بالا می‌رود. روش سریع است، ولی حاشیه خطای پیش‌بینی آن کمی بازتر است.</p>
+      </div>
+      <div class="bubble purple" style="text-align:center;">
+        <svg viewBox="0 0 180 90" width="100%" style="margin-bottom:3mm;">
+          <line x1="15" y1="75" x2="165" y2="75" stroke="#334155" stroke-width="2"/>
+          <line x1="15" y1="75" x2="15" y2="10" stroke="#334155" stroke-width="2"/>
+          <polyline points="15,62 45,20 75,62 105,20 135,62 160,24" fill="none" stroke="#9333ea" stroke-width="3.5"/>
+        </svg>
+        <h3>فشار چرخه‌ای</h3>
+        <p style="font-size:10.3pt;">مثل روشن و خاموش شدن یا لرزش تکراری. بهترین گزینه برای شبیه‌سازی <strong>خستگی</strong> قطعات در دنیای واقعی.</p>
+      </div>
+    </div>
+    <div class="bubble" style="text-align:center;background:#fef3c7;border-color:#fde68a;">
+      <p style="font-size:11.5pt;color:#78350f;"><strong>چه فشارهایی؟</strong> دما، رطوبت، جریان و ولتاژ برق، ضربه و ارتعاش، خوردگی، و نور فرابنفش — گاهی هم ترکیبی از چند فشار با هم!</p>
+    </div>
+  </div>
+  <div class="footer"><span>فهم ساده مهندسی قابلیت اطمینان</span><span>اسلاید ۴ از ۱۳</span></div>
+</section>
+
+<!-- SLIDE 5: BRIDGE LAB TO REAL WORLD -->
+<section class="slide">
+  <div class="hdr">
+    <div><div class="hdr-title">پُل میان آزمایشگاه و دنیای واقعی</div><div class="lead">چطور نتیجه یک هفته تست در دمای ۸۰ درجه را به ۵ سال کار در دمای اتاق ترجمه می‌کنیم؟</div></div>
+    <span class="step-pill">مدل‌های شتاب‌دهی</span>
+  </div>
+  <div class="content">
+    <div class="row" style="align-items:center;">
+      <div class="bubble orange" style="flex:0.8;text-align:center;">
+        <div class="icon-big">🔥</div>
+        <h3>آزمایشگاه (تنش بالا)</h3>
+        <p>۱ هفته کارکرد زیر گرمای شدید، رطوبت یا ولتاژ بالا</p>
+      </div>
+      <div style="font-size:32pt;color:#0f766e;font-weight:800;">⬅</div>
+      <div class="bubble dark" style="flex:1.2;text-align:center;">
+        <h3>پُل ترجمه (مدل شتاب‌دهی)</h3>
+        <p style="font-size:11pt;margin-top:2mm;">تبدیل سرعت فرسودگی در آزمایشگاه به سرعت فرسودگی در زندگی روزمره</p>
+      </div>
+      <div style="font-size:32pt;color:#0f766e;font-weight:800;">⬅</div>
+      <div class="bubble teal" style="flex:0.8;text-align:center;">
+        <div class="icon-big">🏠</div>
+        <h3>دنیای واقعی (عادی)</h3>
+        <p>پیش‌بینی ۵ تا ۱۰ سال دوام در خانه یا جاده</p>
+      </div>
+    </div>
+    <div class="grid-3">
+      <div class="bubble sky">
+        <h3>۱. مدل‌های فیزیکی</h3>
+        <p>وقتی علم شیمی و فیزیکِ خراب‌شدن را خوب بلدیم (مثلاً تأثیر گرما بر واکنش شیمیایی باتری). <strong>قابل اعتمادترین</strong> پُل است.</p>
+      </div>
+      <div class="bubble orange">
+        <h3>۲. مدل‌های تجربی</h3>
+        <p>وقتی جزئیات فیزیکی دقیق نیست، از فرمول‌های ساده‌ای که به داده‌های قبلی خوب می‌خورند کمک می‌گیریم (مثل فرسودگی لحیم).</p>
+      </div>
+      <div class="bubble purple">
+        <h3>۳. مدل‌های آماری</h3>
+        <p>وقتی هیچ توضیح فیزیکی نداریم و فقط از روی الگوی عددی داده‌ها نتیجه می‌گیریم. برای خارج از بازه آزمایش باید محتاط بود.</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>فهم ساده مهندسی قابلیت اطمینان</span><span>اسلاید ۵ از ۱۳</span></div>
+</section>
+
+<!-- SLIDE 6: SMART & LOW-COST TESTING -->
+<section class="slide">
+  <div class="hdr">
+    <div><div class="hdr-title">آزمایش هوشمندانه با کمترین هزینه</div><div class="lead">چرا نمی‌توانیم صدها نمونه گران‌قیمت را زیر تست بگذاریم؟</div></div>
+    <span class="step-pill">بهینه‌سازی آزمون</span>
+  </div>
+  <div class="content">
+    <div class="grid-2">
+      <div class="bubble orange">
+        <div class="icon-big">💡</div>
+        <h3>یک مثال واقعی از مقاله</h3>
+        <p>برای یک آزمایش معمولی روی قطعات لاستیکی، شاید لازم باشد در ۴ یا ۵ سطح دما حداقل ۱۲ قطعه بگذاریم — یعنی دست‌کم <strong>۴۸ قطعه</strong>! برای محصولات جدید، فضایی یا گران‌قیمت این کار خیلی هزینه‌بر یا حتی غیرممکن است.</p>
+      </div>
+      <div class="bubble teal">
+        <div class="icon-big">🧭</div>
+        <h3>طراحی بهینه به چه سؤالاتی جواب می‌دهد؟</h3>
+        <ul>
+          <li>دقیقاً چه <strong>سطوح فشاری</strong> انتخاب کنیم؟</li>
+          <li><strong>چند نمونه</strong> در هر سطح بگذاریم؟</li>
+          <li><strong>هر چند وقت یک‌بار</strong> وضعیت آن‌ها را چک کنیم؟</li>
+          <li>چطور با <strong>بودجه و زمان محدود</strong> دقیق‌ترین جواب را بگیریم؟</li>
+        </ul>
+      </div>
+    </div>
+    <div class="bubble sky" style="text-align:center;">
+      <p style="font-size:12pt;"><strong>نکته جالب:</strong> در روش‌های جدیدتر، مهندسان <em>تجربه و دانش قبلی</em> را هم وارد طراحی آزمایش می‌کنند تا با نمونه کمتر، حدس هوشمندانه‌تری بزنند.</p>
+    </div>
+  </div>
+  <div class="footer"><span>فهم ساده مهندسی قابلیت اطمینان</span><span>اسلاید ۶ از ۱۳</span></div>
+</section>
+
+<!-- SLIDE 7: TWO LENSES ON AGING -->
+<section class="slide">
+  <div class="hdr">
+    <div><div class="hdr-title">دو نگاه به فرسودگی محصولات</div><div class="lead">شناخت فیزیک و شیمی قطعه در برابر یادگیری از روی داده‌ها</div></div>
+    <span class="step-pill">مدل‌سازی زوال</span>
+  </div>
+  <div class="content">
+    <div class="grid-2">
+      <div class="bubble sky">
+        <div class="icon-big">🔬</div>
+        <h3>نگاه اول: مبتنی بر فیزیک و شیمی</h3>
+        <p>مثل پزشکی که دقیقاً می‌داند هر مولکول در بدن چطور پیر می‌شود. برای مواردی مثل ترک‌خوردن فلزات یا واکنش شیمیایی بردها عالی و بسیار دقیق است.</p>
+        <p style="margin-top:3mm;color:#0369a1;font-weight:700;">چالش: برای دستگاه‌های پیچیده امروزی، خیلی سخت و گران است!</p>
+      </div>
+      <div class="bubble teal">
+        <div class="icon-big">📊</div>
+        <h3>نگاه دوم: مبتنی بر داده (داده‌محور)</h3>
+        <p>مثل کارآگاهی که از روی نمودارها، تاریخچه و الگوهای رفتاری، سرنخ‌های پیری را پیدا می‌کند — حتی اگر همه جزئیات شیمیایی را نداند.</p>
+        <p style="margin-top:3mm;color:#0f766e;font-weight:700;">مزیت: انعطاف‌پذیرتر است و امروزه پرکاربردترین روش در صنعت است.</p>
+      </div>
+    </div>
+    <div class="bubble" style="background:#f5f5f4;">
+      <p style="font-size:11.5pt;text-align:center;">امروزه حتی <strong>هوش مصنوعی</strong> (مثل شبکه‌های عصبی) هم به کمک مهندسان آمده تا الگوهای پنهان در میان انبوه داده‌های سلامت دستگاه را کشف کند.</p>
+    </div>
+  </div>
+  <div class="footer"><span>فهم ساده مهندسی قابلیت اطمینان</span><span>اسلاید ۷ از ۱۳</span></div>
+</section>
+
+<!-- SLIDE 8: WHY PRODUCTS AGE DIFFERENTLY -->
+<section class="slide">
+  <div class="hdr">
+    <div><div class="hdr-title">چرا دو محصولِ کاملاً مشابه یکسان پیر نمی‌شوند؟</div><div class="lead">دلیل نیاز به مدل‌های احتمالی و تصادفی به زبان ساده</div></div>
+    <span class="step-pill">عدم قطعیت و شانس</span>
+  </div>
+  <div class="content">
+    <div class="grid-4">
+      <div class="bubble orange">
+        <div class="icon-big">🏭</div>
+        <h3>تفاوت‌های فردی</h3>
+        <p>حتی دو گوشی که یک روز از کارخانه بیرون آمده‌اند، ممکن است تفاوت‌های میکروسکوپی در مواد اولیه داشته باشند.</p>
+      </div>
+      <div class="bubble sky">
+        <div class="icon-big">🌦️</div>
+        <h3>تغییرات محیطی</h3>
+        <p>یکی در هوای گرم و مرطوب کار می‌کند، دیگری در دمای خنک؛ دما، لرزش و رطوبت دائم نوسان دارند.</p>
+      </div>
+      <div class="bubble purple">
+        <div class="icon-big">🎲</div>
+        <h3>نوسان ذاتی زمان</h3>
+        <p>فرسودگی همیشه یک خط صاف و منظم نیست؛ گاهی کند می‌شود، گاهی تند و گاهی کمی بالا و پایین می‌پرد.</p>
+      </div>
+      <div class="bubble teal">
+        <div class="icon-big">📏</div>
+        <h3>خطای اندازه‌گیری</h3>
+        <p>هیچ دستگاه اندازه‌گیری کاملاً بی‌نقص نیست؛ همیشه کمی خطا و نویز در عددی که می‌خوانیم وجود دارد.</p>
+      </div>
+    </div>
+    <div class="bubble dark" style="text-align:center;">
+      <p style="font-size:12.5pt;">مهندسان به‌جای یک عدد قطعی (مثلاً «دقیقاً ۴ سال»)، از <strong>مدل‌های احتمالی</strong> استفاده می‌کنند تا میزان اطمینان و این نوسان‌ها را هم در نظر بگیرند.</p>
+    </div>
+  </div>
+  <div class="footer"><span>فهم ساده مهندسی قابلیت اطمینان</span><span>اسلاید ۸ از ۱۳</span></div>
+</section>
+
+<!-- SLIDE 9: MULTIPLE PROBLEMS AT ONCE -->
+<section class="slide">
+  <div class="hdr">
+    <div><div class="hdr-title">وقتی چند مشکل هم‌زمان پیش می‌آید!</div><div class="lead">چرا بررسی فقط یک نشانه برای قضاوت درباره سلامت دستگاه کافی نیست؟</div></div>
+    <span class="step-pill">زوال چندبعدی</span>
+  </div>
+  <div class="content">
+    <div class="grid-2">
+      <div class="bubble teal">
+        <div class="icon-big">🔋</div>
+        <h3>مثال باتری خودروی برقی</h3>
+        <p>یک باتری تنها از یک راه ضعیف نمی‌شود؛ هم‌زمان:</p>
+        <ul style="margin-top:2mm;">
+          <li><strong>ظرفیت نگهداری شارژش</strong> کمتر می‌شود، و</li>
+          <li><strong>مقاومت داخلی‌اش</strong> بیشتر می‌شود (زودتر داغ می‌کند).</li>
+        </ul>
+        <p style="margin-top:2mm;">این دو نشانه به هم <strong>وابسته‌اند</strong> و روی هم اثر می‌گذارند!</p>
+      </div>
+      <div class="bubble sky">
+        <div class="icon-big">💡</div>
+        <h3>مثال لامپ LED</h3>
+        <p>سلامت یک لامپ LED هم با <strong>کاهش روشنایی</strong> سنجیده می‌شود و هم با <strong>تغییر کیفیت و رنگ نور</strong>. اگر فقط به یکی نگاه کنیم و دیگری را نادیده بگیریم، ممکن است عمر واقعی را اشتباه پیش‌بینی کنیم.</p>
+      </div>
+    </div>
+    <div class="big-quote" style="font-size:14pt;text-align:center;">ابزارهای هوشمندی به نام «توابع پیونددهنده (کاپولا)» به مهندسان کمک می‌کنند ارتباط پنهان میان این نشانه‌های مختلف را به هم وصل کنند.</div>
+  </div>
+  <div class="footer"><span>فهم ساده مهندسی قابلیت اطمینان</span><span>اسلاید ۹ از ۱۳</span></div>
+</section>
+
+<!-- SLIDE 10: SOFT VS HARD FAILURE -->
+<section class="slide">
+  <div class="hdr">
+    <div><div class="hdr-title">فرسایش آرام در برابر ضربه ناگهانی</div><div class="lead">مثال لاستیک خودرو: دو رقیبی که با هم همکاری می‌کنند!</div></div>
+    <span class="step-pill">خرابی نرم و سخت</span>
+  </div>
+  <div class="content">
+    <div class="grid-2">
+      <div class="bubble sky" style="text-align:center;">
+        <svg viewBox="0 0 340 130" width="100%" style="margin-bottom:2mm;">
+          <line x1="25" y1="110" x2="315" y2="110" stroke="#334155" stroke-width="2"/>
+          <line x1="25" y1="110" x2="25" y2="15" stroke="#334155" stroke-width="2"/>
+          <line x1="25" y1="30" x2="315" y2="30" stroke="#dc2626" stroke-width="2" stroke-dasharray="6,4"/>
+          <text x="270" y="24" font-size="11" fill="#dc2626" font-weight="700" font-family="Vazirmatn">حد خرابی</text>
+          <path d="M25,105 Q120,90 190,68 T290,30" fill="none" stroke="#0284c7" stroke-width="4"/>
+          <circle cx="290" cy="30" r="6" fill="#dc2626"/>
+        </svg>
+        <h3>خرابی نرم (تدریجی)</h3>
+        <p>مثل <strong>صاف‌شدن آرام آج لاستیک</strong> با هزاران کیلومتر رانندگی تا وقتی که دیگر ایمن نیست.</p>
+      </div>
+      <div class="bubble orange" style="text-align:center;">
+        <svg viewBox="0 0 340 130" width="100%" style="margin-bottom:2mm;">
+          <line x1="25" y1="110" x2="315" y2="110" stroke="#334155" stroke-width="2"/>
+          <line x1="25" y1="110" x2="25" y2="15" stroke="#334155" stroke-width="2"/>
+          <line x1="25" y1="35" x2="315" y2="35" stroke="#dc2626" stroke-width="2" stroke-dasharray="6,4"/>
+          <text x="120" y="28" font-size="11" fill="#dc2626" font-weight="700" font-family="Vazirmatn">حد تحمل</text>
+          <line x1="85" y1="110" x2="85" y2="75" stroke="#f59e0b" stroke-width="9"/>
+          <line x1="165" y1="110" x2="165" y2="85" stroke="#f59e0b" stroke-width="9"/>
+          <line x1="245" y1="110" x2="245" y2="18" stroke="#dc2626" stroke-width="10"/>
+        </svg>
+        <h3>خرابی سخت (ناگهانی)</h3>
+        <p>مثل <strong>افتادن ناگهانی در یک چاله عمیق</strong> که باعث ترکیدن همان لحظه‌ای لاستیک می‌شود.</p>
+      </div>
+    </div>
+    <div class="bubble dark" style="text-align:center;">
+      <p style="font-size:12.5pt;"><strong>اثر متقابل:</strong> هر چاله و ضربه کوچک، روند ساییدگی لاستیک را <strong>تندتر</strong> می‌کند؛ و لاستیک ساییده‌شده هم در برابر ضربه بعدی <strong>آسیب‌پذیرتر</strong> است!</p>
+    </div>
+  </div>
+  <div class="footer"><span>فهم ساده مهندسی قابلیت اطمینان</span><span>اسلاید ۱۰ از ۱۳</span></div>
+</section>
+
+<!-- SLIDE 11: WRONG MAP & SMART STATS -->
+<section class="slide">
+  <div class="hdr">
+    <div><div class="hdr-title">خطر انتخاب نقشه اشتباه و جادوی آمار هوشمند</div><div class="lead">وقتی داده‌ها کم هستند، چطور مطمئن‌ترین حدس را بزنیم؟</div></div>
+    <span class="step-pill">تصمیم‌گیری زیر عدم قطعیت</span>
+  </div>
+  <div class="content">
+    <div class="grid-3">
+      <div class="bubble orange">
+        <div class="icon-big">🗺️</div>
+        <h3>دامِ «الگوی مشابه»</h3>
+        <p>گاهی یک مجموعه داده را می‌توان با دو نمودار متفاوت توضیح داد که هر دو در نگاه اول خوب به نظر می‌رسند؛ اما برای آینده پیش‌بینی‌های کاملاً متفاوتی می‌دهند!</p>
+      </div>
+      <div class="bubble teal">
+        <div class="icon-big">🧠</div>
+        <h3>یادگیری بیزی</h3>
+        <p>به‌جای شروع از صفر، <strong>تجربه گذشته</strong> و <strong>داده‌های محصولات مشابه</strong> را با داده‌های جدید ترکیب می‌کند؛ دقیقاً مثل یک پزشک باتجربه.</p>
+      </div>
+      <div class="bubble purple">
+        <div class="icon-big">🔄</div>
+        <h3>بازآزمایی رایانه‌ای (بوت‌استرپ)</h3>
+        <p>وقتی تعداد نمونه‌ها کم است، رایانه هزاران بار از همان داده‌ها بازنمونه‌برداری می‌کند تا <strong>بازه اطمینان دقیق‌تری</strong> بسازد.</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>فهم ساده مهندسی قابلیت اطمینان</span><span>اسلاید ۱۱ از ۱۳</span></div>
+</section>
+
+<!-- SLIDE 12: THE FUTURE -->
+<section class="slide">
+  <div class="hdr">
+    <div><div class="hdr-title">آینده پیش‌بینی خرابی چه شکلی است؟</div><div class="lead">ترکیب حسگرهای هوشمند، اینترنت اشیا و هوش مصنوعی</div></div>
+    <span class="step-pill">چشم‌انداز آینده</span>
+  </div>
+  <div class="content">
+    <div class="grid-3">
+      <div class="bubble sky">
+        <div class="icon-big">📡</div>
+        <h3>کلان‌داده و حسگرها</h3>
+        <p>دستگاه‌های امروزی دائم از وضعیت خود گزارش می‌فرستند. چالش جدید، پالایش این انبوه داده و استخراج نشانه‌های مهم است.</p>
+      </div>
+      <div class="bubble teal">
+        <div class="icon-big">🩺</div>
+        <h3>خودترمیمی و چندمرحله‌ای</h3>
+        <p>بسیاری از محصولات بعد از تعمیر یا استراحت رفتار متفاوتی نشان می‌دهند؛ مدل‌های آینده باید این تغییر فازها را هوشمندانه بفهمند.</p>
+      </div>
+      <div class="bubble orange">
+        <div class="icon-big">🛡️</div>
+        <h3>آستانه مقاومت متغیر</h3>
+        <p>توانایی تحمل ضربه یک قطعه با گذشت زمان کم می‌شود؛ مدل‌های جدید باید هم فرسایش قطعه و هم ضعیف‌شدن مقاومت آن را ببینند.</p>
+      </div>
+    </div>
+    <div class="big-quote" style="font-size:14pt;text-align:center;">هدف نهایی: سیستم‌هایی که پیش از آنکه خراب شوند، خودشان هشدار بدهند و زمان سرویس بعدی را اعلام کنند!</div>
+  </div>
+  <div class="footer"><span>فهم ساده مهندسی قابلیت اطمینان</span><span>اسلاید ۱۲ از ۱۳</span></div>
+</section>
+
+<!-- SLIDE 13: 4 TAKEAWAYS -->
+<section class="slide warm-cover">
+  <div class="hdr" style="margin-bottom:5mm;">
+    <div><div class="hdr-title" style="color:#fff;">۴ پیام کلیدی که باید به خاطر بسپارید</div><div class="lead" style="color:#fef3c7;">جمع‌بندی کل مقاله مروری در یک نگاه ساده</div></div>
+    <span class="step-pill" style="background:rgba(255,255,255,0.2);color:#fff;border-color:rgba(255,255,255,0.4);">پایان ارائه</span>
+  </div>
+  <div class="content">
+    <div class="grid-2" style="gap:5mm;">
+      <div style="background:rgba(255,255,255,0.13);border:1px solid rgba(255,255,255,0.25);border-radius:14px;padding:6mm;">
+        <h3 style="font-size:15pt;color:#fde68a;margin-bottom:2mm;">۱. پیری را اندازه می‌گیریم، نه فقط خرابی را</h3>
+        <p style="font-size:11.8pt;line-height:1.7;">به‌جای صبرکردن طولانی تا سوختن کامل محصول، افت تدریجی عملکرد آن را در فشار بالاتر ثبت می‌کنیم.</p>
+      </div>
+      <div style="background:rgba(255,255,255,0.13);border:1px solid rgba(255,255,255,0.25);border-radius:14px;padding:6mm;">
+        <h3 style="font-size:15pt;color:#fde68a;margin-bottom:2mm;">۲. همه قطعات و نشانه‌ها به هم مربوط‌اند</h3>
+        <p style="font-size:11.8pt;line-height:1.7;">در دنیای واقعی باید چند نشانه سلامت را هم‌زمان دید و اثر ضربه‌های ناگهانی بر فرسایش تدریجی را لحاظ کرد.</p>
+      </div>
+      <div style="background:rgba(255,255,255,0.13);border:1px solid rgba(255,255,255,0.25);border-radius:14px;padding:6mm;">
+        <h3 style="font-size:15pt;color:#fde68a;margin-bottom:2mm;">۳. آمار هوشمند جای حدس کورکورانه</h3>
+        <p style="font-size:11.8pt;line-height:1.7;">با تلفیق تجربه گذشته (روش بیزی) و بازآزمایی رایانه‌ای (بوت‌استرپ)، حتی با داده‌های محدود هم می‌توان پیش‌بینی دقیقی داشت.</p>
+      </div>
+      <div style="background:rgba(255,255,255,0.13);border:1px solid rgba(255,255,255,0.25);border-radius:14px;padding:6mm;">
+        <h3 style="font-size:15pt;color:#fde68a;margin-bottom:2mm;">۴. آینده به سمت پیش‌بینی زنده می‌رود</h3>
+        <p style="font-size:11.8pt;line-height:1.7;">حسگرهای هوشمند و هوش مصنوعی به زودی امکان پایش لحظه‌ای سلامت و جلوگیری از خرابی‌های پرهزینه را فراهم می‌کنند.</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer">
+    <span>برگرفته از مقاله مروری S. Li et al., IEEE Access, 2020</span>
+    <span>اسلاید ۱۳ از ۱۳</span>
+  </div>
+</section>
+
+</body>
+</html>

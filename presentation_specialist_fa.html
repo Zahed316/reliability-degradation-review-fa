@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>ارائه تخصصی: مدل‌سازی و تحلیل داده‌های زوال عملکرد</title>
+<link rel="stylesheet" href="file:///usr/share/javascript/katex/katex.min.css">
+<script src="file:///usr/share/javascript/katex/katex.min.js"></script>
+<script src="file:///usr/share/javascript/katex/contrib/auto-render.js"></script>
+<style>
+  @page { size: 338.67mm 190.5mm; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    font-family: 'Vazirmatn', sans-serif;
+    direction: rtl;
+    background: #0f172a;
+    color: #0f172a;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .slide {
+    width: 338.67mm;
+    height: 190.5mm;
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+    background: #f8fafc;
+    display: flex;
+    flex-direction: column;
+    padding: 13mm 16mm 11mm 16mm;
+  }
+  .slide:last-child { page-break-after: auto; }
+
+  /* Cover & Section Dark Slide */
+  .slide.dark {
+    background: linear-gradient(135deg, #0b1220 0%, #0f2942 55%, #0e7490 100%);
+    color: #f8fafc;
+  }
+  .slide.dark .footer { border-top-color: rgba(255,255,255,0.16); color: #94a3b8; }
+
+  /* Header */
+  .hdr {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #cbd5e1;
+    padding-bottom: 4mm;
+    margin-bottom: 5mm;
+  }
+  .hdr-title { font-size: 20pt; font-weight: 800; color: #0f172a; }
+  .hdr-tag {
+    font-size: 9.5pt;
+    font-weight: 600;
+    color: #0369a1;
+    background: #e0f2fe;
+    border: 1px solid #bae6fd;
+    padding: 2px 11px;
+    border-radius: 999px;
+  }
+  .sub { font-size: 10.5pt; color: #475569; margin-top: 2px; }
+
+  /* Body */
+  .content { flex: 1; display: flex; flex-direction: column; gap: 4mm; min-height: 0; }
+  .row { display: flex; gap: 5mm; flex: 1; min-height: 0; }
+  .col { flex: 1; display: flex; flex-direction: column; gap: 3.5mm; min-width: 0; }
+  .col-2 { flex: 1.45; }
+  .col-1 { flex: 1; }
+
+  /* Cards */
+  .card {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 4mm 5mm;
+    box-shadow: 0 1px 3px rgba(15,23,42,0.05);
+  }
+  .card.accent { border-right: 4px solid #0284c7; }
+  .card.teal { border-right: 4px solid #0d9488; background: #f0fdfa; border-color: #99f6e4; }
+  .card.amber { border-right: 4px solid #d97706; background: #fffbeb; border-color: #fde68a; }
+  .card.navy { background: #0f2942; color: #f8fafc; border-color: #0f2942; }
+  .card.navy h3 { color: #38bdf8; }
+  .card h3 { font-size: 12pt; font-weight: 700; color: #0c4a6e; margin-bottom: 2.2mm; }
+  .card p, .card li { font-size: 10pt; line-height: 1.68; color: #334155; }
+  .card.navy p, .card.navy li { color: #e2e8f0; }
+  .card ul, .card ol { padding-right: 17px; }
+  .card li { margin-bottom: 1.4mm; }
+
+  /* Grid helpers */
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4.5mm; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; }
+  .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 3.5mm; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4.5mm; }
+
+  /* Stat pill */
+  .kpi {
+    background: rgba(255,255,255,0.09);
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 8px;
+    padding: 4mm 5mm;
+    text-align: center;
+  }
+  .kpi .num { font-size: 22pt; font-weight: 800; color: #38bdf8; line-height: 1.2; }
+  .kpi .lbl { font-size: 9.5pt; color: #cbd5e1; margin-top: 2px; }
+
+  /* Tables */
+  table { width: 100%; border-collapse: collapse; font-size: 9.5pt; line-height: 1.5; }
+  th {
+    background: #0c4a6e;
+    color: #fff;
+    padding: 5px 7px;
+    border: 1px solid #0c4a6e;
+    font-weight: 700;
+    text-align: right;
+  }
+  td {
+    padding: 5px 7px;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    text-align: right;
+    vertical-align: top;
+  }
+  tr:nth-child(even) td { background: #f1f5f9; }
+
+  /* Formula box */
+  .formula {
+    direction: ltr;
+    text-align: center;
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 3mm 4mm;
+    margin: 2mm 0;
+  }
+  .katex { font-size: 0.96em !important; }
+  .katex-display { margin: 0.15em 0 !important; }
+
+  /* Badge */
+  .badge {
+    display: inline-block;
+    font-size: 8.5pt;
+    font-weight: 700;
+    padding: 1px 8px;
+    border-radius: 4px;
+    background: #dbeafe;
+    color: #1e40af;
+    margin-left: 4px;
+  }
+  .badge.green { background: #ccfbf1; color: #0f766e; }
+  .badge.orange { background: #fef3c7; color: #92400e; }
+
+  /* Footer */
+  .footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #cbd5e1;
+    padding-top: 2.8mm;
+    margin-top: 3.5mm;
+    font-size: 8.5pt;
+    color: #64748b;
+  }
+
+  /* Cover typography */
+  .cover-top { display: flex; justify-content: space-between; align-items: center; }
+  .cover-pill {
+    background: rgba(56,189,248,0.18);
+    border: 1px solid rgba(56,189,248,0.45);
+    color: #bae6fd;
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 10pt;
+    font-weight: 600;
+  }
+  .cover-main { margin: auto 0; }
+  .cover-main h1 { font-size: 30pt; line-height: 1.4; font-weight: 800; color: #ffffff; max-width: 92%; }
+  .cover-en {
+    direction: ltr; text-align: left; font-size: 13pt; color: #94a3b8;
+    margin: 12px 0 22px 0; font-family: 'DejaVu Sans', sans-serif;
+  }
+  .cover-authors { font-size: 11pt; color: #e2e8f0; line-height: 1.8; }
+</style>
+</head>
+<body>
+
+<!-- SLIDE 1: COVER -->
+<section class="slide dark">
+  <div class="cover-top">
+    <span class="cover-pill">ارائه تخصصی پژوهشی • مهندسی قابلیت اطمینان</span>
+    <span style="font-size:10pt;color:#cbd5e1;direction:ltr;">IEEE Access • Vol. 8, 2020</span>
+  </div>
+  <div class="cover-main">
+    <h1>مدل‌سازی و تحلیل داده‌های زوال عملکرد برای ارزیابی قابلیت اطمینان</h1>
+    <div class="cover-en">Modeling and Analysis of Performance Degradation Data for Reliability Assessment: A Review</div>
+    <div class="cover-authors">
+      <strong>نویسندگان مقاله:</strong> Song Li، Zhiyong Chen، Qiaobin Liu، Wenku Shi و Kunheng Li &nbsp;|&nbsp; دانشگاه جیلین، چین<br>
+      <span style="color:#94a3b8;font-size:9.8pt;">DOI: 10.1109/ACCESS.2020.2987332 &nbsp;•&nbsp; صفحات ۷۴۶۴۸–۷۴۶۷۸</span>
+    </div>
+  </div>
+  <div class="grid-4" style="margin-bottom:4mm;">
+    <div class="kpi"><div class="num">۶ بخش</div><div class="lbl">از مبانی ADT تا مسیرهای آینده</div></div>
+    <div class="kpi"><div class="num">۱۴ معادله</div><div class="lbl">مدل‌های شتاب‌دهی، تصادفی و کاپولا</div></div>
+    <div class="kpi"><div class="num">۷ شکل / ۲ جدول</div><div class="lbl">مقایسه نظام‌مند روش‌ها و ادبیات</div></div>
+    <div class="kpi"><div class="num">۲۹۶ منبع</div><div class="lbl">مرور جامع پژوهش‌های حوزه</div></div>
+  </div>
+  <div class="footer">
+    <span>نسخه تخصصی ویژه پژوهشگران و دانشجویان تحصیلات تکمیلی</span>
+    <span>اسلاید ۱ از ۱۴</span>
+  </div>
+</section>
+
+<!-- SLIDE 2: PROBLEM & GAP -->
+<section class="slide">
+  <div class="hdr">
+    <div><div class="hdr-title">مسئله پژوهش و شکاف ادبیات</div><div class="sub">چرا مدل‌سازی داده‌های زوال شتاب‌یافته به یک مرور نظام‌مند نیاز داشت؟</div></div>
+    <span class="hdr-tag">بخش ۱ • مقدمه</span>
+  </div>
+  <div class="content">
+    <div class="row">
+      <div class="col">
+        <div class="card accent" style="flex:1;">
+          <h3>چالش محصولات با عمر طولانی</h3>
+          <ul>
+            <li>ارتقای علم مواد و تولید، عمر محصولات صنعتی را به‌شدت افزایش داده است.</li>
+            <li>گردآوری داده خرابی با آزمون‌های سنتی و حتی <strong>آزمون عمر شتاب‌یافته (ALT)</strong> زمان‌بر، پرهزینه و اغلب بدون خرابی است.</li>
+            <li><strong>آزمون زوال شتاب‌یافته (ADT)</strong> با ثبت افت ویژگی‌های عملکردی (PCs) در تنش بالا، کمبود داده خرابی ALT را جبران می‌کند.</li>
+          </ul>
+        </div>
+        <div class="card teal">
+          <h3>منابع تغییرپذیری چندمنبعی در سامانه‌های مدرن</h3>
+          <p>غیرخطی‌بودن &nbsp;•&nbsp; تفاوت‌های فردی &nbsp;•&nbsp; هم‌متغیرهای محیطی &nbsp;•&nbsp; خطای اندازه‌گیری &nbsp;•&nbsp; تغییرپذیری زمانی &nbsp;•&nbsp; عدم قطعیت مدل &nbsp;•&nbsp; نقاط تغییر ناگهانی</p>
+        </div>
+      </div>
+      <div class="col">
+        <div class="card amber" style="flex:1;">
+          <h3>شکاف شناسایی‌شده در مرورهای پیشین</h3>
+          <ul>
+            <li>مرورهای Nelson [1]، Meeker و Escobar [29]، Limon [30]، Elsayed [31] و Ye و Xie [32] عمدتاً بر <strong>برنامه‌ریزی و بهینه‌سازی ADT</strong> متمرکز بوده‌اند.</li>
+            <li>نبود مرور جامع درباره <strong>مدل‌سازی قابلیت اطمینان</strong> و <strong>تحلیل آماری داده‌های زوال</strong>.</li>
+            <li>اتکای بیش از حد مدل‌های فعلی به تجربیات شهودی و فرضیات غیرواقع‌بینانه که اعتبار ارزیابی را کاهش می‌دهد.</li>
+          </ul>
+        </div>
+        <div class="card navy">
+          <h3>چهار هدف اصلی مقاله</h3>
+          <p>۱) ارائه مبانی و بهینه‌سازی ADT &nbsp;|&nbsp; ۲) مرور مدل‌سازی زوال و چالش‌ها &nbsp;|&nbsp; ۳) بررسی خطای تصریح مدل و برآورد پارامتر &nbsp;|&nbsp; ۴) تبیین فرصت‌های آینده.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>ارزیابی قابلیت اطمینان مبتنی بر داده‌های زوال عملکرد (IEEE Access 2020)</span><span>اسلاید ۲ از ۱۴</span></div>
+</section>
+
+<!-- SLIDE 3: ROADMAP (FIG 1) -->
+<section class="slide">
+  <div class="hdr">
+    <div><div class="hdr-title">نقشه راه کلی مقاله (بازطراحی شکل ۱)</div><div class="sub">سه ستون اصلی مدل‌سازی و تحلیل داده‌های زوال عملکرد شتاب‌یافته</div></div>
+    <span class="hdr-tag">ساختار کلی • شکل ۱</span>
+  </div>
+  <div class="content" style="justify-content:center;">
+    <svg viewBox="0 0 1120 430" width="100%" height="100%" style="max-height:132mm;font-family:'Vazirmatn',sans-serif;">
+      <!-- Column 1: ADT -->
+      <rect x="760" y="10" width="350" height="54" rx="8" fill="#0c4a6e"/>
+      <text x="935" y="43" text-anchor="middle" fill="#fff" font-size="16" font-weight="700">۱. مبانی و طراحی بهینه ADT</text>
+      <rect x="780" y="82" width="310" height="44" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+      <text x="935" y="110" text-anchor="middle" fill="#0c4a6e" font-size="14" font-weight="600">نظریه پایه (تحت فرض Pieruschka)</text>
+      <rect x="780" y="140" width="310" height="72" rx="6" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+      <text x="935" y="167" text-anchor="middle" fill="#0c4a6e" font-size="14" font-weight="700">روش‌های بارگذاری ADT</text>
+      <text x="935" y="193" text-anchor="middle" fill="#334155" font-size="12">ثابت • پله‌ای (صعودی/نزولی) • پیشرونده • چرخه‌ای</text>
+      <rect x="780" y="226" width="310" height="44" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+      <text x="935" y="254" text-anchor="middle" fill="#0c4a6e" font-size="14" font-weight="600">متغیرهای تنش شتاب‌دهنده</text>
+      <rect x="780" y="284" width="310" height="62" rx="6" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+      <text x="935" y="309" text-anchor="middle" fill="#0c4a6e" font-size="14" font-weight="700">مدل‌های شتاب‌دهی</text>
+      <text x="935" y="332" text-anchor="middle" fill="#334155" font-size="12">فیزیکی • تجربی • آماری • HCV</text>
+      <rect x="780" y="360" width="310" height="54" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+      <text x="935" y="384" text-anchor="middle" fill="#0c4a6e" font-size="14" font-weight="700">بهینه‌سازی ADT</text>
+      <text x="935" y="403" text-anchor="middle" fill="#334155" font-size="11.5">مسیر کلی • فرایند تصادفی • MPDP • DCFP</text>
+
+      <!-- Arrow 1->2 -->
+      <line x1="760" y1="37" x2="725" y2="37" stroke="#0284c7" stroke-width="3"/>
+      <polygon points="725,37 737,30 737,44" fill="#0284c7"/>
+
+      <!-- Column 2: Modeling -->
+      <rect x="375" y="10" width="350" height="54" rx="8" fill="#0f766e"/>
+      <text x="550" y="43" text-anchor="middle" fill="#fff" font-size="16" font-weight="700">۲. مدل‌سازی داده‌های زوال عملکرد</text>
+      <rect x="395" y="82" width="310" height="72" rx="6" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.5"/>
+      <text x="550" y="109" text-anchor="middle" fill="#0f766e" font-size="14" font-weight="700">مدل‌های مبتنی بر فیزیک خرابی</text>
+      <text x="550" y="135" text-anchor="middle" fill="#334155" font-size="12">مواجهه تجمعی • نظریه واکنش • شدت تنش (تنش–استحکام)</text>
+      <rect x="395" y="168" width="310" height="82" rx="6" fill="#ffffff" stroke="#0d9488" stroke-width="1.5"/>
+      <text x="550" y="195" text-anchor="middle" fill="#0f766e" font-size="14" font-weight="700">داده‌محور: مدل‌های رگرسیونی</text>
+      <text x="550" y="218" text-anchor="middle" fill="#334155" font-size="12">مسیر زوال • رویکرد ترسیمی</text>
+      <text x="550" y="237" text-anchor="middle" fill="#334155" font-size="12">شبکه عصبی، SVM و سایر روش‌های هوشمند</text>
+      <rect x="395" y="264" width="310" height="54" rx="6" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.5"/>
+      <text x="550" y="287" text-anchor="middle" fill="#0f766e" font-size="14" font-weight="700">داده‌محور: فرایندهای تصادفی</text>
+      <text x="550" y="307" text-anchor="middle" fill="#334155" font-size="12">وینر (Wiener) • گاما (Gamma) • گاوسی معکوس (IG)</text>
+      <rect x="395" y="332" width="148" height="82" rx="6" fill="#ffffff" stroke="#0d9488" stroke-width="1.5"/>
+      <text x="469" y="362" text-anchor="middle" fill="#0f766e" font-size="13.5" font-weight="700">MPDP</text>
+      <text x="469" y="384" text-anchor="middle" fill="#334155" font-size="11.5">مستقل و وابسته</text>
+      <text x="469" y="401" text-anchor="middle" fill="#334155" font-size="11">(کاپولا / Vine)</text>
+      <rect x="557" y="332" width="148" height="82" rx="6" fill="#ffffff" stroke="#0d9488" stroke-width="1.5"/>
+      <text x="631" y="362" text-anchor="middle" fill="#0f766e" font-size="13.5" font-weight="700">DCFP</text>
+      <text x="631" y="384" text-anchor="middle" fill="#334155" font-size="11.5">مستقل و وابسته</text>
+      <text x="631" y="401" text-anchor="middle" fill="#334155" font-size="11">(شوک–زوال / زوال–شوک)</text>
+
+      <!-- Arrow 2->3 -->
+      <line x1="375" y1="37" x2="340" y2="37" stroke="#0f766e" stroke-width="3"/>
+      <polygon points="340,37 352,30 352,44" fill="#0f766e"/>
+
+      <!-- Column 3: Estimation -->
+      <rect x="10" y="10" width="330" height="54" rx="8" fill="#1e293b"/>
+      <text x="175" y="43" text-anchor="middle" fill="#fff" font-size="16" font-weight="700">۳. تصریح مدل و برآورد پارامتر</text>
+      <rect x="30" y="82" width="290" height="62" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+      <text x="175" y="109" text-anchor="middle" fill="#92400e" font-size="14" font-weight="700">خطای تصریح مدل</text>
+      <text x="175" y="131" text-anchor="middle" fill="#78350f" font-size="11.5">تمایز میان توزیع‌های رقیب (MLE / LR)</text>
+      <rect x="30" y="162" width="290" height="104" rx="6" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+      <text x="175" y="191" text-anchor="middle" fill="#0f172a" font-size="14" font-weight="700">برآورد نقطه‌ای پارامترها</text>
+      <rect x="48" y="206" width="120" height="44" rx="5" fill="#f1f5f9" stroke="#94a3b8"/>
+      <text x="108" y="233" text-anchor="middle" fill="#1e293b" font-size="12" font-weight="600">روش بیزی + MCMC</text>
+      <rect x="182" y="206" width="120" height="44" rx="5" fill="#f1f5f9" stroke="#94a3b8"/>
+      <text x="242" y="233" text-anchor="middle" fill="#1e293b" font-size="12" font-weight="600">سنتی (LSE/MLE/EM)</text>
+      <rect x="30" y="284" width="290" height="130" rx="6" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+      <text x="175" y="313" text-anchor="middle" fill="#0f172a" font-size="14" font-weight="700">برآورد بازه‌ای (بازه اطمینان)</text>
+      <rect x="48" y="328" width="120" height="36" rx="5" fill="#f1f5f9" stroke="#94a3b8"/>
+      <text x="108" y="351" text-anchor="middle" fill="#1e293b" font-size="11.5">مبتنی بر MLE</text>
+      <rect x="182" y="328" width="120" height="36" rx="5" fill="#f1f5f9" stroke="#94a3b8"/>
+      <text x="242" y="351" text-anchor="middle" fill="#1e293b" font-size="11.5">روش بیزی (HPD)</text>
+      <rect x="48" y="372" width="120" height="34" rx="5" fill="#e0f2fe" stroke="#0284c7"/>
+      <text x="108" y="394" text-anchor="middle" fill="#0c4a6e" font-size="11.5" font-weight="600">بوت‌استرپ</text>
+      <rect x="182" y="372" width="120" height="34" rx="5" fill="#f1f5f9" stroke="#94a3b8"/>
+      <text x="242" y="394" text-anchor="middle" fill="#1e293b" font-size="11.5">کمیت محوری تعمیم‌یافته</text>
+    </svg>
+  </div>
+  <div class="footer"><span>ارزیابی قابلیت اطمینان مبتنی بر داده‌های زوال عملکرد (IEEE Access 2020)</span><span>اسلاید ۳ از ۱۴</span></div>
+</section>
+
+<!-- SLIDE 4: ADT LOADING METHODS (FIG 2) -->
+<section class="slide">
+  <div class="hdr">
+    <div><div class="hdr-title">مبانی ADT و انواع بارگذاری تنش (بازطراحی شکل ۲)</div><div class="sub">سه عنصر اصلی: زمان شتاب‌یافته، میزان زوال عملکرد و سطح تنش اعمال‌شده</div></div>
+    <span class="hdr-tag">بخش ۲-الف • شکل ۲</span>
+  </div>
+  <div class="content">
+    <svg viewBox="0 0 1100 265" width="100%" style="max-height:74mm;font-family:'Vazirmatn',sans-serif;">
+      <!-- 1 Constant -->
+      <g transform="translate(830,10)">
+        <rect width="260" height="118" rx="7" fill="#fff" stroke="#cbd5e1"/>
+        <text x="130" y="22" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0c4a6e">تنش ثابت (CSADT)</text>
+        <line x1="32" y1="100" x2="235" y2="100" stroke="#334155" stroke-width="1.5"/>
+        <line x1="32" y1="100" x2="32" y2="34" stroke="#334155" stroke-width="1.5"/>
+        <line x1="32" y1="84" x2="215" y2="84" stroke="#0284c7" stroke-width="2.5"/>
+        <line x1="32" y1="64" x2="215" y2="64" stroke="#0284c7" stroke-width="2.5"/>
+        <line x1="32" y1="44" x2="215" y2="44" stroke="#0284c7" stroke-width="2.5"/>
+        <text x="225" y="48" font-size="10" fill="#334155">S3</text>
+        <text x="225" y="68" font-size="10" fill="#334155">S2</text>
+        <text x="225" y="88" font-size="10" fill="#334155">S1</text>
+      </g>
+      <!-- 2 Step-up -->
+      <g transform="translate(555,10)">
+        <rect width="260" height="118" rx="7" fill="#fff" stroke="#cbd5e1"/>
+        <text x="130" y="22" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0c4a6e">تنش پله‌ای صعودی (SUADT)</text>
+        <line x1="32" y1="100" x2="235" y2="100" stroke="#334155" stroke-width="1.5"/>
+        <line x1="32" y1="100" x2="32" y2="34" stroke="#334155" stroke-width="1.5"/>
+        <polyline points="32,84 95,84 95,64 158,64 158,44 220,44" fill="none" stroke="#0d9488" stroke-width="2.8"/>
+      </g>
+      <!-- 3 Step-down -->
+      <g transform="translate(280,10)">
+        <rect width="260" height="118" rx="7" fill="#fff" stroke="#cbd5e1"/>
+        <text x="130" y="22" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0c4a6e">تنش پله‌ای نزولی (SDADT)</text>
+        <line x1="32" y1="100" x2="235" y2="100" stroke="#334155" stroke-width="1.5"/>
+        <line x1="32" y1="100" x2="32" y2="34" stroke="#334155" stroke-width="1.5"/>
+        <polyline points="32,44 95,44 95,64 158,64 158,84 220,84" fill="none" stroke="#0d9488" stroke-width="2.8"/>
+      </g>
+      <!-- 4 Progressive -->
+      <g transform="translate(5,10)">
+        <rect width="260" height="118" rx="7" fill="#fff" stroke="#cbd5e1"/>
+        <text x="130" y="22" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0c4a6e">تنش پیشرونده / شیب‌دار (PSADT)</text>
+        <line x1="32" y1="100" x2="235" y2="100" stroke="#334155" stroke-width="1.5"/>
+        <line x1="32" y1="100" x2="32" y2="34" stroke="#334155" stroke-width="1.5"/>
+        <line x1="32" y1="92" x2="215" y2="76" stroke="#d97706" stroke-width="2.4"/>
+        <line x1="32" y1="92" x2="180" y2="52" stroke="#d97706" stroke-width="2.4"/>
+        <line x1="32" y1="92" x2="120" y2="38" stroke="#d97706" stroke-width="2.4"/>
+      </g>
+      <!-- 5 Cyclic 1 -->
+      <g transform="translate(555,140)">
+        <rect width="535" height="115" rx="7" fill="#fff" stroke="#cbd5e1"/>
+        <text x="267" y="22" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0c4a6e">تنش چرخه‌ای مربعی (Cyclic 1)</text>
+        <line x1="40" y1="97" x2="495" y2="97" stroke="#334155" stroke-width="1.5"/>
+        <line x1="40" y1="97" x2="40" y2="34" stroke="#334155" stroke-width="1.5"/>
+        <polyline points="40,82 90,82 90,46 140,46 140,82 190,82 190,46 240,46 240,82 290,82 290,46 340,46 340,82 390,82 390,46 440,46 440,82 480,82" fill="none" stroke="#6366f1" stroke-width="2.6"/>
+      </g>
+      <!-- 6 Cyclic 2 -->
+      <g transform="translate(5,140)">
+        <rect width="535" height="115" rx="7" fill="#fff" stroke="#cbd5e1"/>
+        <text x="267" y="22" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0c4a6e">تنش چرخه‌ای مثلثی (Cyclic 2)</text>
+        <line x1="40" y1="97" x2="495" y2="97" stroke="#334155" stroke-width="1.5"/>
+        <line x1="40" y1="97" x2="40" y2="34" stroke="#334155" stroke-width="1.5"/>
+        <polyline points="40,82 85,46 130,82 175,46 220,82 265,46 310,82 355,46 400,82 445,46 485,82" fill="none" stroke="#6366f1" stroke-width="2.6"/>
+      </g>
+    </svg>
+    <table>
+      <thead><tr><th>روش بارگذاری</th><th>مزیت کلیدی</th><th>محدودیت / چالش</th><th>کاربرد شاخص</th></tr></thead>
+      <tbody>
+        <tr><td><strong>CSADT (تنش ثابت)</strong></td><td>سهولت اعمال تنش و استنباط آماری</td><td>طولانی‌بودن زمان آزمون</td><td>LED، خازن فیلمی، لاستیک، کانکتورها</td></tr>
+        <tr><td><strong>SSADT (پله‌ای)</strong></td><td>زمان کوتاه‌تر و نمونه کمتر</td><td>کاهش دقت و دشواری برون‌یابی</td><td>الکترونیک و سازه‌های مکانیکی</td></tr>
+        <tr><td><strong>PSADT (پیشرونده)</strong></td><td>تسریع عملی با افزایش پیوسته</td><td>بازه اطمینان عریض‌تر</td><td>آزمون‌های سریع غربالگری و عمر بالا</td></tr>
+        <tr><td><strong>تنش چرخه‌ای</strong></td><td>منطبق بر بارگذاری تکراری واقعی</td><td>وابستگی به دامنه و فرکانس</td><td>تنش خستگی، ولتاژ سینوسی</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="footer"><span>ارزیابی قابلیت اطمینان مبتنی بر داده‌های زوال عملکرد (IEEE Access 2020)</span><span>اسلاید ۴ از ۱۴</span></div>
+</section>
+
+<!-- SLIDE 5: ACCELERATION MODELS -->
+<section class="slide">
+  <div class="hdr">
+    <div><div class="hdr-title">مدل‌های شتاب‌دهی و کاربردهای آن‌ها (جدول ۱)</div><div class="sub">مقایسه روابط فیزیکی، تجربی، آماری و مدل چندمتغیره HCV</div></div>
+    <span class="hdr-tag">بخش ۲-الف-۳ • معادلات ۱–۳</span>
+  </div>
+  <div class="content">
+    <div class="grid-3">
+      <div class="card accent">
+        <h3>فیزیکی (مبتنی بر واکنش)</h3>
+        <p><strong>آرنیوس:</strong> تنش دمایی (باتری، LED، لاستیک). هشدار: رفتار غیرآرنیوسی بالای آستانه.</p>
+        <p style="margin-top:2mm;"><strong>ایرینگ تعمیم‌یافته (معادله ۱):</strong></p>
+        <div class="formula">$$R(T,X)=\varphi T^m \exp\!\left(-\frac{k_1}{kT}\right)\exp\!\left(k_2 X+\frac{k_3 X}{kT}\right)$$</div>
+        <p style="font-size:8.8pt;color:#64748b;">مناسب ترکیب دما با ولتاژ، جریان، رطوبت و ارتعاش.</p>
+      </div>
+      <div class="card teal">
+        <h3>تجربی (بدون توضیح فیزیکی)</h3>
+        <p><strong>قانون توان معکوس (معادله ۲):</strong></p>
+        <div class="formula">$$\eta = a S^{\upsilon}$$</div>
+        <p><strong>کافین–منسون:</strong> خستگی مکانیکی و حرارتی چرخه‌ای (اتصالات لحیم، تجهیزات پزشکی).</p>
+        <p style="font-size:8.8pt;color:#0f766e;margin-top:2mm;">تعمیم Box–Cox همه روابط توانی را پوشش می‌دهد؛ برازش بهتر ولی اعتبارسنجی برون‌یابی دشوار.</p>
+      </div>
+      <div class="card amber">
+        <h3>آماری و چندتنشی (HCV)</h3>
+        <p>مدل‌های لگاریتمی–خطی، چندجمله‌ای و <strong>مخاطره متناسب کاکس</strong> (محدود خارج از بازه داده).</p>
+        <p style="margin-top:2mm;"><strong>مدل حجم ابرمکعبی HCV (معادله ۳):</strong></p>
+        <div class="formula">$$R(X_1,\ldots,X_n)=l_0\prod_{i=1}^{n}(H(X_i))^{l_i}$$</div>
+        <p style="font-size:8.8pt;color:#92400e;">تلفیق بیش از ۲ تنش محیطی هم‌زمان (مثل کامپوزیت‌ها و ترک خستگی).</p>
+      </div>
+    </div>
+    <table>
+      <thead><tr><th>مدل</th><th>تنش‌های معمول</th><th>نمونه کاربرد صنعتی</th><th>نقطه قوت / محدودیت</th></tr></thead>
+      <tbody>
+        <tr><td>آرنیوس</td><td>دما</td><td>لاستیک [9]، باتری [42]، مقاومت [58]، LED [59]</td><td>برون‌یابی معتبرتر / حساس به چند انرژی فعال‌سازی</td></tr>
+        <tr><td>ایرینگ تعمیم‌یافته</td><td>دما + غیرحرارتی</td><td>ابرخازن [63]، الکترونیک [66]، کانکتور [52]</td><td>لحاظ برهم‌کنش تنش‌ها / پیچیدگی آماری</td></tr>
+        <tr><td>قانون توان</td><td>ولتاژ، جریان، فشار، خوردگی</td><td>عایق [72]، پل فولادی [90]، قطار [89]</td><td>برازش بسیار خوب / نیاز به درک سازوکار برای برون‌یابی</td></tr>
+        <tr><td>کافین–منسون</td><td>تنش چرخه‌ای</td><td>لحیم [46]، فولاد [71]، ایمپلنت [91]</td><td>عالی برای خستگی / ناتوان در دمای بسیار بالا</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="footer"><span>ارزیابی قابلیت اطمینان مبتنی بر داده‌های زوال عملکرد (IEEE Access 2020)</span><span>اسلاید ۵ از ۱۴</span></div>
+</section>
+
+<!-- SLIDE 6: OPTIMAL DESIGN OF ADT -->
+<section class="slide">
+  <div class="hdr">
+    <div><div class="hdr-title">طراحی بهینه آزمون زوال شتاب‌یافته (جدول ۲)</div><div class="sub">تخصیص بهینه سطوح تنش، اندازه نمونه و زمان بازرسی تحت قیود زمان و بودجه</div></div>
+    <span class="hdr-tag">بخش ۲-ب • جدول ۲</span>
+  </div>
+  <div class="content">
+    <div class="grid-5">
+      <div class="card accent"><h3>D-optimality</h3><p>بیشینه‌کردن دترمینان ماتریس اطلاعات پسین [94].</p></div>
+      <div class="card accent"><h3>A-optimality</h3><p>کمینه‌کردن مجموع واریانس برآورد همه پارامترها [95].</p></div>
+      <div class="card teal"><h3>V-optimality</h3><p>کمینه‌کردن واریانس چندک <em>q</em>-ام عمر در شرایط عادی [59].</p></div>
+      <div class="card amber"><h3>M-optimality</h3><p>کمینه‌کردن واریانس ضریب شتاب (تاکید بر هم‌ارزی سازوکار) [35].</p></div>
+      <div class="card navy"><h3>Pareto</h3><p>بیشینه‌سازی واگرایی KL و کمینه‌سازی هزینه و واریانس [6].</p></div>
+    </div>
+    <div class="row">
+      <div class="col card">
+        <h3>گذار از بهینه‌سازی محلی به بیزی</h3>
+        <ul>
+          <li><strong>سنتی (بهینه محلی):</strong> پارامترهای مدل به‌صورت مقادیر قطعی (Crisp) فرض می‌شوند.</li>
+          <li><strong>بیزی:</strong> پارامترها متغیر تصادفی‌اند و از اطلاعات پیشین برای کاهش عدم قطعیت استفاده می‌شود (مثل Zhao [109]، Liu [110] و Li [6], [111] با MCMC).</li>
+          <li><strong>جهت‌گیری جدید:</strong> استفاده از یادگیری عمیق برای حل سریع‌تر توابع هدف پیچیده در MPDP و DCFP.</li>
+        </ul>
+      </div>
+      <div class="col-2 card" style="padding:3mm 4mm;">
+        <h3 style="margin-bottom:2mm;">نمونه‌های منتخب از جدول ۲ مقاله</h3>
+        <table style="font-size:8.7pt;">
+          <thead><tr><th>پژوهش</th><th>تنش</th><th>بارگذاری</th><th>مدل</th><th>معیار</th></tr></thead>
+          <tbody>
+            <tr><td>Wang و همکاران [35]</td><td>دما</td><td>ثابت</td><td>IG</td><td>M</td></tr>
+            <tr><td>Chen، Li و Pan [59]</td><td>دما</td><td>ثابت</td><td>وینر</td><td>V</td></tr>
+            <tr><td>Tsai و همکاران [97]</td><td>دما و جریان</td><td>ثابت</td><td>گاما</td><td>D</td></tr>
+            <tr><td>Li و همکاران [6]</td><td>دما</td><td>پله‌ای</td><td>IG</td><td>پارتو</td></tr>
+            <tr><td>Pan و Sun [108]</td><td>مکانیکی</td><td>پله‌ای</td><td>MPDP</td><td>V</td></tr>
+            <tr><td>Zhao، Xu و Liu [118]</td><td>دما</td><td>ثابت</td><td>DCFP</td><td>V, D, A</td></tr>
+            <tr><td>Sung [113]</td><td>نامشخص</td><td>شیب‌دار</td><td>وینر</td><td>V</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>ارزیابی قابلیت اطمینان مبتنی بر داده‌های زوال عملکرد (IEEE Access 2020)</span><span>اسلاید ۶ از ۱۴</span></div>
+</section>
+
+<!-- SLIDE 7: DEGRADATION MODELING OVERVIEW -->
+<section class="slide">
+  <div class="hdr">
+    <div><div class="hdr-title">طبقه‌بندی مدل‌های زوال عملکرد</div><div class="sub">مقایسه رویکرد مبتنی بر فیزیک خرابی و رویکرد داده‌محور</div></div>
+    <span class="hdr-tag">بخش ۳-الف و ۳-ب-۱</span>
+  </div>
+  <div class="content">
+    <div class="card accent" style="padding:3mm 5mm;">
+      <p style="font-size:9.6pt;"><strong>چهار فرض پایه مدل‌سازی [120]:</strong> (۱) زوال برگشت‌ناپذیر و یکنوا؛ (۲) هر مدل متناظر با یک سازوکار خرابی؛ (۳) چشم‌پوشی از زوال اولیه؛ (۴) ثبات سازوکار خرابی بین تنش بالا و عادی.</p>
+    </div>
+    <div class="row">
+      <div class="col card">
+        <h3>۱) مبتنی بر فیزیک خرابی</h3>
+        <ul>
+          <li><strong>مدل مواجهه تجمعی [121]:</strong> مناسب خستگی فلزات (Walker، Forman).</li>
+          <li><strong>مدل نظریه واکنش [122]:</strong> مبتنی بر سینتیک شیمیایی (PCB، کابل زیردریایی، MOSFET).</li>
+          <li><strong>مدل شدت تنش (تنش–استحکام) [123]:</strong> منحنی S-N (گیربکس بالگرد).</li>
+        </ul>
+        <p style="margin-top:auto;font-size:9.2pt;color:#b45309;"><strong>محدودیت:</strong> گران، پیچیده برای محصولات مدرن و دارای دامنه کاربرد محدود.</p>
+      </div>
+      <div class="col-2 card teal">
+        <h3>۲) داده‌محور — زیرشاخه مدل‌های رگرسیونی</h3>
+        <div class="grid-3" style="margin-top:2mm;gap:3mm;">
+          <div style="background:#fff;border:1px solid #99f6e4;border-radius:6px;padding:3mm;">
+            <strong style="color:#0f766e;font-size:10pt;">هوش مصنوعی</strong>
+            <p style="font-size:8.8pt;margin-top:1.5mm;"><strong>ANN</strong> نیازمند داده زیاد و مستعد بیش‌برازش؛ <strong>SVM</strong> مناسب نمونه کم اما حساس به نویز. ترکیب با موجک، کالمن و بیزی.</p>
+          </div>
+          <div style="background:#fff;border:1px solid #99f6e4;border-radius:6px;padding:3mm;">
+            <strong style="color:#0f766e;font-size:10pt;">مسیر زوال</strong>
+            <div class="formula" style="padding:1.5mm;font-size:9pt;">$$Y(t)=D(t;\theta)+\varepsilon(t)$$</div>
+            <p style="font-size:8.6pt;">ضرایب تصادفی $\theta$ برای تفاوت فردی؛ ساده اما ساده‌ساز واقعیت و نیازمند نمونه زیاد.</p>
+          </div>
+          <div style="background:#fff;border:1px solid #99f6e4;border-radius:6px;padding:3mm;">
+            <strong style="color:#0f766e;font-size:10pt;">رویکرد ترسیمی</strong>
+            <p style="font-size:8.8pt;margin-top:1.5mm;">توزیع‌های وابسته به زمان (نرمال، وایبل، لگ‌نرمال). مناسب داده‌های بی‌نظم؛ اما نادیده‌گرفتن تفاوت فردی.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>ارزیابی قابلیت اطمینان مبتنی بر داده‌های زوال عملکرد (IEEE Access 2020)</span><span>اسلاید ۷ از ۱۴</span></div>
+</section>
+
+<!-- SLIDE 8: STOCHASTIC PROCESSES -->
+<section class="slide">
+  <div class="hdr">
+    <div><div class="hdr-title">فرایندهای تصادفی در مدل‌سازی زوال (معادلات ۵–۱۲)</div><div class="sub">مقایسه تطبیقی وینر، گاما و گاوسی معکوس (IG) و تعمیم‌های عدم قطعیت</div></div>
+    <span class="hdr-tag">بخش ۳-ب-۲</span>
+  </div>
+  <div class="content">
+    <div class="grid-3" style="flex:1;">
+      <div class="card accent" style="display:flex;flex-direction:column;">
+        <h3>فرایند وینر (Wiener)</h3>
+        <div class="formula">$$Y_W(t)=x_0+\lambda\Lambda(t)+\sigma B(\Lambda(t))$$</div>
+        <div class="formula">$$\Delta Y_W(t)\sim N(\lambda\Delta\Lambda(t),\,\sigma^2\Delta\Lambda(t))$$</div>
+        <ul>
+          <li>مناسب زوال <strong>غیریکنوا</strong> و نویزدار؛ PDF زمان خرابی توزیع IG.</li>
+          <li>تعمیم‌های قوی: غیرخطی ($\Lambda(t)=t^\gamma$، Si [13])، RD/RV/RDV و نرمال چوله، هم‌متغیرها، خطای اندازه‌گیری و فیلتر کالمن/ذره‌ای.</li>
+        </ul>
+      </div>
+      <div class="card teal" style="display:flex;flex-direction:column;">
+        <h3>فرایند گاما (Gamma)</h3>
+        <div class="formula">$$\Delta Y_{Ga}(t)\sim Ga(\alpha\Delta\Lambda(t),\,\beta)$$</div>
+        <div class="formula" style="font-size:8.6pt;">$$m=1/\sqrt{D\beta},\quad n=D/\alpha$$</div>
+        <ul>
+          <li>مناسب زوال <strong>یکنوا و نامنفی</strong> (خوردگی، LED، لیزر، هسته‌ای).</li>
+          <li>حد فرایند پواسون مرکب؛ ۳ روش ورود تنش (مقیاس، شکل، یا هر دو).</li>
+          <li>چالش: بهینه‌سازی دشوار تابع درست‌نمایی با اثر تصادفی و خطای اندازه‌گیری.</li>
+        </ul>
+      </div>
+      <div class="card amber" style="display:flex;flex-direction:column;">
+        <h3>گاوسی معکوس (IG)</h3>
+        <div class="formula">$$Y_{IG}(t)\sim IG(\mu\Lambda(t),\,\eta\Lambda(t)^2)$$</div>
+        <div class="formula">$$\Delta Y_{IG}(t)\sim IG(\mu\Delta\Lambda(t),\,\eta\Delta\Lambda(t)^2)$$</div>
+        <ul>
+          <li>جایگزین قدرتمند وقتی وینر و گاما کافی نیستند (لیزر، خط لوله).</li>
+          <li>ورود آسان‌تر اثر تصادفی نسبت به گاما (RD-IG، RV-IG، RDV-IG).</li>
+          <li>مدل IG تبدیل‌یافته Peng [208] برای زوال <strong>خودشتاب‌دهنده</strong>.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card navy" style="padding:3mm 5mm;">
+      <p style="font-size:9.5pt;"><strong>جمع‌بندی:</strong> فرایند وینر بیشترین حجم پژوهش و ابزارهای برخط را دارد؛ اما در زوال یکنوای پیوسته، گاما و IG از نظر فیزیکی سازگارترند. چالش مشترک هر سه: مدل‌سازی هم‌زمان همه عدم قطعیت‌ها و نقاط تغییر چندفازی.</p>
+    </div>
+  </div>
+  <div class="footer"><span>ارزیابی قابلیت اطمینان مبتنی بر داده‌های زوال عملکرد (IEEE Access 2020)</span><span>اسلاید ۸ از ۱۴</span></div>
+</section>
+
+<!-- SLIDE 9: MPDP & COPULAS -->
+<section class="slide">
+  <div class="hdr">
+    <div><div class="hdr-title">فرایند زوال چندشاخصه عملکردی (MPDP) و توابع کاپولا</div><div class="sub">چرا اکتفا به یک ویژگی عملکردی (PC) برای محصولات پیچیده کافی نیست؟</div></div>
+    <span class="hdr-tag">بخش ۳-ب-۳ • معادلات ۱۳–۱۴</span>
+  </div>
+  <div class="content">
+    <div class="row">
+      <div class="col">
+        <div class="card accent">
+          <h3>انگیزه و مثال‌های واقعی</h3>
+          <ul>
+            <li><strong>باتری لیتیوم–یون خودرو برقی [115]:</strong> کاهش ظرفیت + افزایش امپدانس داخلی.</li>
+            <li><strong>دیودهای LED [20]:</strong> افت شار نوری + تغییر شدت/کیفیت نور.</li>
+            <li>نادیده‌گرفتن وابستگی بین PCها (MPDP مستقل) باعث <strong>کاهش دقت ارزیابی</strong> می‌شود [212], [213].</li>
+          </ul>
+        </div>
+        <div class="card amber">
+          <h3>محدودیت مدل‌های فعلی</h3>
+          <p>توزیع نرمال چندمتغیره فقط وابستگی <strong>خطی</strong> را مدل می‌کند. کاپولاهای دومتغیره مرسوم نیز اغلب وابستگی را <strong>ثابت با زمان</strong> فرض می‌کنند.</p>
+        </div>
+      </div>
+      <div class="col-2">
+        <div class="card teal" style="flex:1;">
+          <h3>راهکار کلیدی: توابع مفصل (کاپولا) و قضیه اسکلار</h3>
+          <div class="formula">$$C(p,q)=P(P\le p,\,Q\le q)=F_{PQ}(p,q) \tag{13}$$</div>
+          <div class="formula">$$F(y_1,y_2)=C\bigl(F_1(y_1),\,F_2(y_2)\bigr) \tag{14}$$</div>
+          <div class="grid-3" style="margin-top:3mm;gap:3mm;">
+            <div style="background:#fff;border:1px solid #99f6e4;border-radius:6px;padding:2.5mm;font-size:8.9pt;">
+              <strong style="color:#0f766e;">کاپولاهای دومتغیره</strong><br>گاوسی، گامبل، کلیتون، فرانک (معیارها: اسپیرمن، تاو کندال).
+            </div>
+            <div style="background:#fff;border:1px solid #99f6e4;border-radius:6px;padding:2.5mm;font-size:8.9pt;">
+              <strong style="color:#0f766e;">کاپولاهای زمان‌متغیر</strong><br>مدل‌سازی تغییر شدت وابستگی بین PCها در طول عمر و محیط پویا [224]–[226].
+            </div>
+            <div style="background:#fff;border:1px solid #99f6e4;border-radius:6px;padding:2.5mm;font-size:8.9pt;">
+              <strong style="color:#0f766e;">کاپولای تاک (Vine)</strong><br>تجزیه توزیع ۳ یا چند PC به توزیع‌های حاشیه‌ای و کاپولاهای دومتغیره [227]–[230].
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>ارزیابی قابلیت اطمینان مبتنی بر داده‌های زوال عملکرد (IEEE Access 2020)</span><span>اسلاید ۹ از ۱۴</span></div>
+</section>
+
+<!-- SLIDE 10: DCFP (FIGS 3 & 4) -->
+<section class="slide">
+  <div class="hdr">
+    <div><div class="hdr-title">فرایندهای خرابی رقابتی وابسته (DCFP) (بازطراحی شکل‌های ۳ و ۴)</div><div class="sub">رقابت و برهم‌کنش میان خرابی نرم (تدریجی) و خرابی سخت (شوک‌های ناگهانی)</div></div>
+    <span class="hdr-tag">بخش ۳-ب-۴ • مدل DTS</span>
+  </div>
+  <div class="content">
+    <div class="row">
+      <div class="col card">
+        <h3>شکل ۳: خرابی نرم در برابر خرابی سخت [234]</h3>
+        <svg viewBox="0 0 420 265" width="100%" style="font-family:'Vazirmatn',sans-serif;">
+          <!-- Soft failure -->
+          <text x="210" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="#0c4a6e">(الف) خرابی نرم: عبور زوال تجمعی از آستانه D</text>
+          <line x1="35" y1="115" x2="390" y2="115" stroke="#334155" stroke-width="1.5"/>
+          <line x1="35" y1="115" x2="35" y2="28" stroke="#334155" stroke-width="1.5"/>
+          <line x1="35" y1="42" x2="390" y2="42" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="6,4"/>
+          <text x="400" y="46" font-size="11" font-weight="700" fill="#dc2626">D</text>
+          <polyline points="35,112 90,104 150,90 215,78 275,60 335,42 365,33" fill="none" stroke="#0284c7" stroke-width="2.8"/>
+          <circle cx="335" cy="42" r="4.5" fill="#dc2626"/>
+          <!-- Hard failure -->
+          <text x="210" y="152" text-anchor="middle" font-size="12" font-weight="700" fill="#0c4a6e">(ب) خرابی سخت: عبور یک شوک از حد مجاز H</text>
+          <line x1="35" y1="248" x2="390" y2="248" stroke="#334155" stroke-width="1.5"/>
+          <line x1="35" y1="248" x2="35" y2="162" stroke="#334155" stroke-width="1.5"/>
+          <line x1="35" y1="180" x2="390" y2="180" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="6,4"/>
+          <text x="400" y="184" font-size="11" font-weight="700" fill="#dc2626">H</text>
+          <line x1="95" y1="248" x2="95" y2="208" stroke="#d97706" stroke-width="4"/>
+          <line x1="175" y1="248" x2="175" y2="220" stroke="#d97706" stroke-width="4"/>
+          <line x1="255" y1="248" x2="255" y2="195" stroke="#d97706" stroke-width="4"/>
+          <line x1="335" y1="248" x2="335" y2="167" stroke="#dc2626" stroke-width="4.5"/>
+          <text x="95" y="201" text-anchor="middle" font-size="9.5" fill="#334155">W1</text>
+          <text x="175" y="213" text-anchor="middle" font-size="9.5" fill="#334155">W2</text>
+          <text x="255" y="188" text-anchor="middle" font-size="9.5" fill="#334155">W3</text>
+          <text x="335" y="161" text-anchor="middle" font-size="9.5" font-weight="700" fill="#dc2626">W4</text>
+        </svg>
+      </div>
+      <div class="col card teal">
+        <h3>شکل ۴: وابستگی متقابل شوک و زوال [234]</h3>
+        <svg viewBox="0 0 430 205" width="100%" style="font-family:'Vazirmatn',sans-serif;">
+          <rect x="260" y="22" width="155" height="160" rx="8" fill="#ffffff" stroke="#0c4a6e" stroke-width="2"/>
+          <text x="337" y="47" text-anchor="middle" font-size="13" font-weight="700" fill="#0c4a6e">فرایند شوک</text>
+          <rect x="275" y="60" width="125" height="36" rx="5" fill="#fef3c7" stroke="#d97706"/>
+          <text x="337" y="83" text-anchor="middle" font-size="11" fill="#92400e">شوک بعدی S_i</text>
+          <rect x="275" y="108" width="125" height="60" rx="5" fill="#e0f2fe" stroke="#0284c7"/>
+          <text x="337" y="133" text-anchor="middle" font-size="11" fill="#0c4a6e">شوک‌های رسیده</text>
+          <text x="337" y="153" text-anchor="middle" font-size="10.5" fill="#334155">S₁, S₂, …, Sᵢ₋₁</text>
+
+          <rect x="15" y="22" width="155" height="160" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+          <text x="92" y="47" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">فرایند زوال</text>
+          <rect x="30" y="60" width="125" height="44" rx="5" fill="#f0fdfa" stroke="#0d9488"/>
+          <text x="92" y="87" text-anchor="middle" font-size="11" fill="#0f766e">زوال پیوسته</text>
+          <rect x="30" y="116" width="125" height="52" rx="5" fill="#fee2e2" stroke="#dc2626"/>
+          <text x="92" y="139" text-anchor="middle" font-size="11" fill="#991b1b">زوال ناگهانی</text>
+          <text x="92" y="157" text-anchor="middle" font-size="10.5" fill="#7f1d1d">∑ Yⱼ</text>
+
+          <!-- Line 1: Shock -> Degradation -->
+          <path d="M275,142 L155,142" stroke="#dc2626" stroke-width="2.6" fill="none"/>
+          <polygon points="155,142 167,136 167,148" fill="#dc2626"/>
+          <text x="215" y="160" text-anchor="middle" font-size="9.5" font-weight="700" fill="#dc2626">مسیر ۱: شوک–زوال</text>
+
+          <!-- Line 2 & 3: Degradation -> Shock -->
+          <path d="M155,78 L275,78" stroke="#0284c7" stroke-width="2.6" fill="none"/>
+          <polygon points="275,78 263,72 263,84" fill="#0284c7"/>
+          <text x="215" y="68" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0284c7">مسیر ۲ و ۳: زوال–شوک</text>
+        </svg>
+        <p style="font-size:9.3pt;margin-top:2mm;"><strong>مدل DTS [11], [233]:</strong> سه فرض پایه (شوک &gt; آستانه → سخت؛ زوال &gt; آستانه → نرم؛ شوک‌های پواسون). چالش آینده: نرخ زوال غیرثابت، رابطه غیرخطی شدت شوک و سامانه‌های <em>k از n</em>.</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>ارزیابی قابلیت اطمینان مبتنی بر داده‌های زوال عملکرد (IEEE Access 2020)</span><span>اسلاید ۱۰ از ۱۴</span></div>
+</section>
+
+<!-- SLIDE 11: MODEL MIS-SPECIFICATION -->
+<section class="slide">
+  <div class="hdr">
+    <div><div class="hdr-title">خطای تصریح مدل (Model Mis-specification)</div><div class="sub">وقتی چند توزیع عمر مختلف به یک داده به‌خوبی برازش می‌شوند اما نتایج متفاوتی می‌دهند</div></div>
+    <span class="hdr-tag">بخش ۴-الف</span>
+  </div>
+  <div class="content">
+    <div class="row">
+      <div class="col card accent">
+        <h3>ریشه مسئله</h3>
+        <ul>
+          <li>توزیع‌های وایبل، نمایی، نرمال، لگ‌نرمال، نرمال چوله، مقدار حدی و گاما همگی در مدل‌سازی عمر رایج‌اند.</li>
+          <li>برخی توزیع‌ها از طریق <strong>تبدیل‌های توانی</strong> به هم تبدیل می‌شوند (مثل نمایی تعمیم‌یافته ↔ وایبل / گاما / لگ‌نرمال) [252], [256].</li>
+          <li>مثال واقعی: زوال پل‌ها (Kwon &amp; Frangopol [253]) و زمان بازیابی سامانه (Barker &amp; Baroud [250]).</li>
+          <li>معیارهای رایج مثل <strong>TMSE، AIC و BIC</strong> همیشه برای انتخاب توزیع صحیح کافی نیستند.</li>
+        </ul>
+      </div>
+      <div class="col card amber">
+        <h3>روش‌های تمایز و شکاف موجود</h3>
+        <ul>
+          <li>از Cox [258] و Pascual [259] تا مطالعات گسترده <strong>Kundu و همکاران</strong> برای تمایز جفت‌توزیع‌ها با <strong>آزمون نسبت درست‌نمایی (LR)</strong> و حداقل اندازه نمونه:
+            <br>• وایبل ↔ لگ‌نرمال [260]
+            <br>• نمایی تعمیم‌یافته ↔ وایبل [261]
+            <br>• لگ‌نرمال ↔ نمایی تعمیم‌یافته [262]</li>
+        </ul>
+        <div style="background:#fff;border:1px solid #fde68a;border-radius:6px;padding:3mm;margin-top:3mm;">
+          <strong style="color:#92400e;">محدودیت کلیدی:</strong> روش‌های فعلی محدود به <strong>MLE و LR</strong> در داده‌های <em>برون‌خط (Offline)</em> هستند و تمایز هم‌زمان ۳ یا چند توزیع [265], [266] در داده‌های برخط هنوز باز است.
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>ارزیابی قابلیت اطمینان مبتنی بر داده‌های زوال عملکرد (IEEE Access 2020)</span><span>اسلاید ۱۱ از ۱۴</span></div>
+</section>
+
+<!-- SLIDE 12: PARAMETER ESTIMATION & BAYESIAN (FIGS 5-7) -->
+<section class="slide">
+  <div class="hdr">
+    <div><div class="hdr-title">برآورد پارامترها و چارچوب بیزی (بازطراحی شکل‌های ۵–۷)</div><div class="sub">مقایسه برآورد نقطه‌ای و بازه‌ای در شرایط نمونه محدود و داده‌های ناقص</div></div>
+    <span class="hdr-tag">بخش ۴-ب • شکل‌های ۵–۷</span>
+  </div>
+  <div class="content">
+    <svg viewBox="0 0 1100 120" width="100%" style="max-height:33mm;font-family:'Vazirmatn',sans-serif;">
+      <rect x="780" y="10" width="305" height="98" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+      <text x="932" y="36" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0c4a6e">A) ساخت پیشین‌ها (شکل ۵)</text>
+      <text x="932" y="60" text-anchor="middle" font-size="11.5" fill="#1e293b">اطلاعات کارشناسی + تاریخی + نگهداری</text>
+      <text x="932" y="83" text-anchor="middle" font-size="11" fill="#0369a1">پیشین کلی π(θᴿ) و سلسله‌مراتبی π(θᵢˢ|θᵀ)</text>
+
+      <line x1="780" y1="59" x2="735" y2="59" stroke="#0284c7" stroke-width="3"/>
+      <polygon points="735,59 747,52 747,66" fill="#0284c7"/>
+
+      <rect x="425" y="10" width="310" height="98" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="2"/>
+      <text x="580" y="36" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f766e">B) تابع درست‌نمایی (شکل ۶)</text>
+      <text x="580" y="60" text-anchor="middle" font-size="11.5" fill="#1e293b">L(Y | θ) = حاصل‌ضرب چگالی نموهای مستقل</text>
+      <text x="580" y="83" text-anchor="middle" font-size="11" fill="#0f766e">با یا بدون اثرات تصادفی θᵢˢ</text>
+
+      <line x1="425" y1="59" x2="380" y2="59" stroke="#0d9488" stroke-width="3"/>
+      <polygon points="380,59 392,52 392,66" fill="#0d9488"/>
+
+      <rect x="15" y="10" width="365" height="98" rx="8" fill="#0f2942" stroke="#0f2942" stroke-width="2"/>
+      <text x="197" y="36" text-anchor="middle" font-size="13.5" font-weight="700" fill="#38bdf8">C) توزیع پسین و MCMC (شکل ۷)</text>
+      <text x="197" y="60" text-anchor="middle" font-size="11.5" fill="#e2e8f0">نمونه‌برداری گیبس/متروپلیس (OpenBUGS)</text>
+      <text x="197" y="83" text-anchor="middle" font-size="11" fill="#94a3b8">استنباط فردی/جمعیتی و به‌روزرسانی برخط</text>
+    </svg>
+    <div class="row">
+      <div class="col card">
+        <h3>برآورد نقطه‌ای</h3>
+        <table>
+          <thead><tr><th>روش</th><th>ویژگی کلیدی</th></tr></thead>
+          <tbody>
+            <tr><td><strong>LSE / MLE کلاسیک</strong></td><td>ساده؛ اما حساس به نویز و نیازمند نمونه بزرگ [187]</td></tr>
+            <tr><td><strong>الگوریتم EM</strong></td><td>عالی برای داده ناقص/پنهان و چندمتغیره؛ کند در تکرارهای بالا [271]</td></tr>
+            <tr><td><strong>بیزی + MCMC</strong></td><td><span class="badge green">برتر</span> تلفیق داده چندمنبعی، لحاظ عدم قطعیت مدل، اریبی کمتر [206]</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="col card">
+        <h3>برآورد بازه‌ای (بازه اطمینان)</h3>
+        <table>
+          <thead><tr><th>روش</th><th>ویژگی کلیدی</th></tr></thead>
+          <tbody>
+            <tr><td><strong>MLE مجانبی / AMLE</strong></td><td>عملکرد ضعیف در نمونه‌های کوچک [284], [290]</td></tr>
+            <tr><td><strong>کمیت محوری تعمیم‌یافته</strong></td><td>بهتر از MLE؛ بهبود با افزایش نمونه [283]</td></tr>
+            <tr><td><strong>بیزی (HPD / دم‌برابر)</strong></td><td>حساسیت کم به اندازه نمونه؛ کران غیربسته HPD [291]</td></tr>
+            <tr><td><strong>بوت‌استرپ</strong></td><td><span class="badge green">برتر</span> بازه‌های کوتاه‌تر و همگرایی بالاتر در داده محدود [292]</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>ارزیابی قابلیت اطمینان مبتنی بر داده‌های زوال عملکرد (IEEE Access 2020)</span><span>اسلاید ۱۲ از ۱۴</span></div>
+</section>
+
+<!-- SLIDE 13: FUTURE DIRECTIONS -->
+<section class="slide">
+  <div class="hdr">
+    <div><div class="hdr-title">پنج فرصت و مسیر پژوهشی آینده</div><div class="sub">جهت‌گیری‌های کلیدی در عصر انقلاب صنعتی چهارم، اینترنت اشیا و هوش مصنوعی</div></div>
+    <span class="hdr-tag">بخش ۵</span>
+  </div>
+  <div class="content">
+    <div class="grid-5" style="flex:1;">
+      <div class="card accent">
+        <div class="badge" style="margin-bottom:2mm;">محور ۱</div>
+        <h3>کلان‌داده (Big Data)</h3>
+        <p>کاهش بُعد داده‌های حسگرها با PCA و یادگیری عمیق؛ حل چالش ادغام چارچوب بیزی در DCFP و MPDP و نمونه‌برداری گیبس/متروپلیس.</p>
+      </div>
+      <div class="card teal">
+        <div class="badge green" style="margin-bottom:2mm;">محور ۲</div>
+        <h3>زوال چندفازی</h3>
+        <p>مدل‌سازی زوال <strong>خودکندشونده</strong> وابسته به سن و وضعیت؛ ردیابی نقاط تغییر تصادفی؛ تعمیم از وینر به گاما، IG و بیزی.</p>
+      </div>
+      <div class="card amber">
+        <div class="badge orange" style="margin-bottom:2mm;">محور ۳</div>
+        <h3>آستانه خرابی تصادفی</h3>
+        <p>رهاکردن فرض آستانه ثابت؛ شوک‌های خارجی مقاومت محصول را تضعیف کرده و مرز خرابی را به تابع زمان تبدیل می‌کنند [296].</p>
+      </div>
+      <div class="card accent">
+        <div class="badge" style="margin-bottom:2mm;">محور ۴</div>
+        <h3>MPDP پیشرفته</h3>
+        <p>تمرکز بیشتر بر گاما و IG چندمتغیره؛ مدل‌سازی برهم‌کنش زمان‌متغیر مؤلفه‌ها؛ توسعه کاپولاهای انعطاف‌پذیر برای ۳+ ویژگی عملکردی.</p>
+      </div>
+      <div class="card teal">
+        <div class="badge green" style="margin-bottom:2mm;">محور ۵</div>
+        <h3>بهینه‌سازی ADT</h3>
+        <p>توجه به تنش‌های پیشرونده، چرخه‌ای و چندتنشی غیرثابت؛ طراحی بهینه ADT تحت MPDP، DCFP و مدل‌های چندفازی.</p>
+      </div>
+    </div>
+    <div class="card navy" style="padding:3.5mm 5mm;">
+      <p style="font-size:10pt;"><strong>نکته مشترک همه محورها:</strong> همگرایی <strong>مدل‌های آماری–تصادفی</strong> با <strong>ابزارهای هوش مصنوعی و یادگیری عمیق (CNN، LSTM)</strong> کلید غلبه بر پیچیدگی محاسباتی و چندمنبعی‌بودن عدم قطعیت در سامانه‌های صنعتی آینده است.</p>
+    </div>
+  </div>
+  <div class="footer"><span>ارزیابی قابلیت اطمینان مبتنی بر داده‌های زوال عملکرد (IEEE Access 2020)</span><span>اسلاید ۱۳ از ۱۴</span></div>
+</section>
+
+<!-- SLIDE 14: CONCLUSION -->
+<section class="slide dark">
+  <div class="hdr" style="border-bottom-color:rgba(255,255,255,0.2);">
+    <div><div class="hdr-title" style="color:#fff;">جمع‌بندی و نتیجه‌گیری تخصصی</div><div class="sub" style="color:#cbd5e1;">چکیده توصیه‌های مقاله برای پژوهشگران و مهندسان قابلیت اطمینان</div></div>
+    <span class="hdr-tag" style="background:rgba(56,189,248,0.2);color:#bae6fd;border-color:rgba(56,189,248,0.4);">بخش ۶</span>
+  </div>
+  <div class="content" style="justify-content:center;">
+    <div class="grid-2" style="gap:5mm;">
+      <div class="kpi" style="text-align:right;padding:5mm 6mm;">
+        <div style="font-size:13pt;font-weight:700;color:#38bdf8;margin-bottom:2mm;">۱. انتخاب درست مدل زوال</div>
+        <div style="font-size:10.5pt;color:#e2e8f0;line-height:1.75;">رویکردهای <strong>داده‌محور</strong> (به‌ویژه فرایندهای تصادفی وینر، گاما و IG) به‌دلیل قدرت آماری و انعطاف در ثبت عدم قطعیت، نسبت به مدل‌های فیزیک خرابی برتری کاربردی یافته‌اند.</div>
+      </div>
+      <div class="kpi" style="text-align:right;padding:5mm 6mm;">
+        <div style="font-size:13pt;font-weight:700;color:#2dd4bf;margin-bottom:2mm;">۲. هوشیاری در برابر خطای تصریح مدل</div>
+        <div style="font-size:10.5pt;color:#e2e8f0;line-height:1.75;">نیکویی برازش بالای یک توزیع عمر به معنای درستی برون‌یابی نیست؛ روش‌های تمایز کنونی محدود به MLE و LR در حالت برون‌خط هستند.</div>
+      </div>
+      <div class="kpi" style="text-align:right;padding:5mm 6mm;">
+        <div style="font-size:13pt;font-weight:700;color:#fbbf24;margin-bottom:2mm;">۳. بهترین ابزار برآورد پارامتر</div>
+        <div style="font-size:10.5pt;color:#e2e8f0;line-height:1.75;"><strong>روش بیزی</strong> محبوب‌ترین انتخاب برای <strong>برآورد نقطه‌ای</strong> و تلفیق اطلاعات چندمنبعی است، و <strong>بوت‌استرپ</strong> در ساخت <strong>بازه‌های اطمینان</strong> عملکرد برتری دارد.</div>
+      </div>
+      <div class="kpi" style="text-align:right;padding:5mm 6mm;">
+        <div style="font-size:13pt;font-weight:700;color:#a5b4fc;margin-bottom:2mm;">۴. مرز بعدی پژوهش</div>
+        <div style="font-size:10.5pt;color:#e2e8f0;line-height:1.75;">بهینه‌سازی ADT برای مدل‌های چندشاخصه عملکردی (MPDP)، خرابی رقابتی وابسته (DCFP) و چندفازی با آستانه‌های متغیر و لحاظ مصرف انرژی و دقت تجهیزات.</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer">
+    <span>منبع: S. Li et al., IEEE Access, Vol. 8, pp. 74648–74678, 2020</span>
+    <span>اسلاید ۱۴ از ۱۴</span>
+  </div>
+</section>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "$", right: "$", display: false}
+      ],
+      throwOnError: false
+    });
+  });
+</script>
+</body>
+</html>
